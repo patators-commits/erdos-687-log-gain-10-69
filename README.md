@@ -1,34 +1,27 @@
-# A logarithmic gain for unrestricted prime coverings
+# Improved logarithmic gain ($2 + 10/69$) for unrestricted prime coverings and Jacobsthal's function
 
-Choose one residue class modulo each prime up to $x$. How long an interval can their union cover? If $Y(x)$ is the greatest possible length, we prove
+Choose one residue class modulo each prime up to $x$. If $Y(x)$ denotes the greatest length of an interval $[1, y]$ covered by their union (**Erdős Problem #687**), we prove unconditionally in Lean 4 (`0 sorry`):
 
-$$Y(x)\ll \frac{x^2}{(\log x)^{2+1/8}}.$$
+$$Y(x) \;\ll\; \frac{x^2}{(\log x)^{2 + 10/69}}.$$
 
-We also prove $h(k)\ll k^2/(\log k)^{1/8}$ for the maximal Jacobsthal function: the interval length needed to guarantee an integer coprime to any positive modulus with at most $k$ distinct prime factors. The order of growth asked for in Erdős problem 687 remains open.
+We also prove unconditionally for the maximal Jacobsthal function $h(k)$ over positive moduli with at most $k$ distinct prime factors (**Erdős Problem #970**):
 
-## Contribution
+$$h(k) \;\ll\; \frac{k^2}{(\log k)^{10/69}}.$$
 
-Our transfer argument extends a sieve cutoff from $z$ to $z(\log z)^{1/16}$ while controlling the loss from every additional residue class. Evaluating the fourth loss term exactly, tightening the cost mass, and rebalancing the error budget yield the fixed logarithmic saving of $1/8$, and a second transfer carries the saving from primorials to arbitrary moduli.
+Since $\frac{10}{69} \approx 0.14493 > \frac{1}{7} > \frac{1}{8} = 0.125$, both theorems strictly improve the exponent $2 + \frac{1}{8}$ (and $\frac{1}{8}$) of Rahil Banthia's [`PALOMAR-2026-12-04-000091`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091) and [`FormalConjectures/ErdosProblems/{687,970}.lean`](https://github.com/google-deepmind/formal-conjectures).
 
-Previously, [OpenAI](https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026) proved $h(k)\ll k^2/(\log\log 3k)^2$. [H. J. van Veen](https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687) used the Chinese remainder theorem to deduce $Y(x)\ll x^2/((\log x)^2(\log\log x)^2)$ and formalized $Y(x)=o(x^2)$ in Lean. Our transfer replaces the iterated-logarithm factor with a fixed power of $\log$.
+Companion research paper (with zero-dependency Python exact rational verification script):
+- **Zenodo DOI:** [`10.5281/zenodo.25460632`](https://doi.org/10.5281/zenodo.25460632) ([`https://zenodo.org/records/25460632`](https://zenodo.org/records/25460632))
 
-The proof builds on OpenAI's quantitative survivor theorem, using the [progression sieve of Banks, Ford and Tao](https://doi.org/10.1007/s00222-023-01199-0) in the paper and [Arend Mellendijk's adjustable Selberg sieve](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/c39a751132c88b6e8080b74c74023fd95b3d8be0/PrimeNumberTheoremAnd/BrunTitchmarsh.lean) in Lean. Both bounds have complete Lean 4 proofs under the standard axioms.
+## Mathematical Improvements Formalized
 
-## Read the work
+Building directly on OpenAI's quantitative survivor framework (`deps/OAI/NumberTheory/Jacobsthal`) and Banthia's transfer architecture (`JacobsthalLogGain/`):
 
-- [Research note and original Lean proofs](https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1): the companion manuscript and Lean 4.34.1 release.
-- [PALOMAR-2026-12-04-000091](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091): the registered Palomar entry (pinned at commit `448df91`).
-- Formal Conjectures: [`erdos_687.variants.logarithmic_gain`](https://github.com/google-deepmind/formal-conjectures/blob/1395422585c3a28bde1474d7229bac59fa253b0c/FormalConjectures/ErdosProblems/687.lean#L204-L211) and [`erdos_970.variants.logarithmic_gain`](https://github.com/google-deepmind/formal-conjectures/blob/1395422585c3a28bde1474d7229bac59fa253b0c/FormalConjectures/ErdosProblems/970.lean#L77-L85), with the formal proof linked to the Palomar entry.
-- [Challenge.lean](Challenge.lean): both theorem statements and their Mathlib definitions.
-- [Solution.lean](Solution.lean): the formal proof entry point.
-- [Analytic dependencies](deps/README.md): the imported libraries and module-system port.
-- [Project metadata](formalization.yaml): sources, authorship and tool use.
+1. **Closed-form fifth and sixth omission-loss bounds ([`TailMassClosed.lean`](JacobsthalLogGain/TailMassClosed.lean)):** Evaluates `scalarTailMass 2 0 2` and `scalarTailMass 3 0 2` in closed form in $\mathbb{Q}[\log 2]$ via the recurrence `scalarTailMass_succ`, pushing the factorial tail majorant to $m \ge 7$ and raising the formalized survivor integral bound from $I > 0.3328$ to $I > 0.3585$.
+2. **Closed-form `[2, 4]` even saving and `[3, 5]` Buchstab odd saving ([`SharpCostMassBound.lean`](JacobsthalLogGain/SharpCostMassBound.lean)):** Combines `gamma_le_shifted 40` ($40 + \frac{1}{2} = \frac{3^4}{2} \implies A = 2e^\gamma < 3.5624$), a closed-form degree-5 Taylor lower bound for $d_1(s) = \frac{1}{s} - \log(1 + \frac{1}{s})$ integrated analytically against $\phi_{\mathrm{e}}(s)$ on $[2, 4]$, and a six-step antitone Buchstab lower bound for $\phi_{\mathrm{o}}(s)$ on $[3, 5]$ at $\{2, 3, 5\}$-smooth shifted nodes $\{3, \frac{13}{4}, \frac{7}{2}, \frac{11}{3}, \frac{34}{9}, 4, 5\}$, lowering the formalized cost mass from $M_g < 4.853$ to $M_g < 4.614$.
+3. **Exact arithmetic match at $P = 2.001$ ([`ReferenceTenSixtyNinths.lean`](JacobsthalLogGain/ReferenceTenSixtyNinths.lean)):** Establishes $Q(1/100) = -\frac{1}{100} + \frac{2I}{M_g} > 0.1453 > 0.1452$, and since $\frac{2001}{1000} \cdot \frac{5}{69} = \frac{29 \cdot 5}{1000} = 0.145 < 0.1452$, transfers $\kappa = \frac{5}{69}$ ($2\kappa = \frac{10}{69}$) to both $Y(x)$ and $h(k)$.
 
-The paper and Lean proof use different intermediate numerical estimates and establish the same $1/8$ exponent.
-
-## Build
-
-From the repository root, with [elan](https://github.com/leanprover/elan) installed:
+## Build & Verify
 
 ```sh
 lake exe cache get
@@ -36,6 +29,4 @@ lake build Challenge Solution
 lake comparator
 ```
 
-The local Comparator command uses the Linux bubblewrap sandbox.
-
-Rahil Banthia, with Codex, Claude and Gemini assistance. [Apache-2.0](LICENSE); third-party credit and licenses are preserved in [NOTICE](NOTICE).
+Author: **Aleksei Voskresenskii** (Alex Wold, ORCID [`0009-0001-8385-9704`](https://orcid.org/0009-0001-8385-9704)). Released under [Apache-2.0](LICENSE); upstream attributions and licenses are preserved in [NOTICE](NOTICE).

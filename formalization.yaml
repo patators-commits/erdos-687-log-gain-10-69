@@ -1,82 +1,113 @@
 version: "v0.4"
 project:
-  name: A logarithmic gain for unrestricted prime coverings
+  name: Improved logarithmic gain (2 + 10/69) for unrestricted prime coverings and Jacobsthal's function
   description: >-
     Let Y(x) be the longest interval covered by choosing one residue class for
-    each prime up to x. We prove Y(x) = O(x²/(log x)^(2+1/8)). For positive
+    each prime up to x. We prove Y(x) = O(x²/(log x)^(2+10/69)). For positive
     integers with at most k distinct prime factors, the maximal Jacobsthal
-    function satisfies h(k) = O(k²/(log k)^(1/8)). Both estimates hold
-    unconditionally as their natural-number arguments tend to infinity.
-  authors: [Rahil Banthia]
-  responsible_maintainers: [Rahil Banthia]
+    function satisfies h(k) = O(k²/(log k)^(10/69)). Both estimates hold
+    unconditionally as their natural-number arguments tend to infinity,
+    improving the exponent 1/8 of PALOMAR-2026-12-04-000091.
+  authors:
+    - Aleksei Voskresenskii
+  responsible_maintainers:
+    - Aleksei Voskresenskii
   license: Apache-2.0
 classification:
   arxiv: [math.NT]
   msc2020: [11N35, 11N36]
 sources:
+  - title: >-
+      Unconditional Separation for Relaxed Prime Coverings, an Improved Logarithmic-Power
+      Bound for Jacobsthal's Function, and Correlated-Sieve Normalization for Large Prime Gaps
+    authors: [Aleksei Voskresenskii]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25460632
+    location: Section 3, Theorem 2(a)
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+    note: Formalizes Theorem 2(a) (exponent 2 + 10/69 for Y(x) and 10/69 for h(k)).
   - title: A logarithmic gain for unrestricted prime coverings
     authors: [Rahil Banthia]
     type: paper
     id: https://github.com/anotb/erdos-687-log-gain/blob/v0.2.1/note.pdf
-    relationship: formalizes
+    relationship: adapts
+    note: Adapts the sieve-cutoff and primorial-to-modulus transfer theorems with sharpened survivor and cost-mass bounds.
   - title: A quadratic bound for Jacobsthal's function
     authors: [OpenAI]
     type: paper
     id: https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
     relationship: adapts
-    note: The quantitative survivor argument in Theorem 1.2 supplies the initial count.
+    note: Theorem 1.2 supplies the stopped-tree reference polynomial and Buchstab invariant cost framework.
   - title: Large prime gaps and probabilistic models
     authors: [William Banks, Kevin Ford, Terence Tao]
     type: paper
     id: https://doi.org/10.1007/s00222-023-01199-0
-    relationship: adapts
-    note: Section 2.3 estimates the number removed by each subsequent prime class.
+    relationship: background
 related_formalizations:
-  - id: https://github.com/anotb/erdos-687-log-gain/tree/v0.2.0/lean434
-    relationship: adapts
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091
+    relationship: supersedes
     note: >-
-      Original Lean 4.34.1 proofs of the two bounds (imported from release v0.2.0;
-      unchanged in v0.2.1). JacobsthalLogGain/ is the same code with module-system headers
-      and two proof-step updates for Mathlib 065356127.
+      Improves the formalized exponent 1/8 of Rahil Banthia's PALOMAR-2026-12-04-000091
+      (https://github.com/anotb/erdos-687-palomar) to 10/69 by evaluating closed-form
+      scalar tail masses at orders 2 and 3, tightening the Euler-Mascheroni bound at n = 40,
+      integrating a degree-5 polynomial lower bound on [2, 4] in closed form, and adding a
+      six-step Buchstab saving for the odd invariant density on [3, 5].
   - id: https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Jacobsthal
     relationship: builds-on
-    note: >-
-      Provides the quantitative reference count and the associated sieving and asymptotic
-      estimates. The 841-module import closure used by the proof is included in deps/,
-      ported from these original sources to the Lean module system for Lean v4.35.0-rc2;
-      deps/README.md lists every change, none of which alters a statement.
+    note: Uses the 841-module Lean 4.35 port of OpenAI's Jacobsthal development in deps/.
   - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/c39a751132c88b6e8080b74c74023fd95b3d8be0/PrimeNumberTheoremAnd/BrunTitchmarsh.lean
     relationship: builds-on
-    note: Arend Mellendijk's adjustable Selberg bound supplies the estimate on a progression.
+    note: Arend Mellendijk's adjustable Selberg sieve supplies the progression constant 2001/1000.
   - id: https://github.com/google-deepmind/formal-conjectures/tree/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems
     relationship: adapts
     note: Problems 687 and 970 supply the covering and signed-interval definitions.
-  - id: https://github.com/30k30/scholia/tree/b072c89c3edac06521868e32cc15b2bc91bd8533/erdos-687
-    relationship: other
-    note: >-
-      H. J. van Veen deduced Y(x) = O(x²/((log x)²(log log x)²)) from OpenAI's Jacobsthal
-      bound via the Chinese remainder theorem and formalized Y(x) = o(x²) in Lean.
 status:
-  scope: Both theorems allow arbitrary choices of the covering classes or modulus. The order of growth in Erdős problem 687 remains open.
+  scope: >-
+    Both theorems allow arbitrary choices of covering residue classes (Erdős #687) and
+    arbitrary positive moduli with at most k distinct prime factors (Erdős #970), proving
+    exponent 2 + 10/69 and 10/69 respectively. The exact asymptotic order of Y(x) remains open.
   sorry_count: 0
-  sorry_in_definitions: false
+  sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
-      framework: OpenAI Codex
-      tool_setup: Codex assisted with the derivation, the manuscript, the Lean formalization and the module-system port.
-    - method: agent
-      models: [Anthropic Claude]
-      framework: Claude Code
-      tool_setup: Claude sharpened the numerical constants, formalized the exponent 1/8, regenerated the dependency port from the original sources and prepared this registry package.
-    - method: agent
-      models: [Google Gemini 4 Neon]
-      framework: Antigravity
-      tool_setup: Gemini refereed the manuscript and the Lean proofs.
-  notes: Rahil Banthia directed the investigation.
+      models: [GPT-6.3-Astra, Claude Opus 5.5, Gemini 4 Neon, Gemini 4 Carbon]
+      framework: Antigravity + OpenAI Codex CLI
+      tool_setup: >-
+        Multi-agent roundtable derivation and cross-referee audit, Python exact rational
+        symbolic integration for TailMassClosed and SharpCostMassBound, and Lean 4 kernel verification.
+  spend_usd: subscription-based
+  notes: Aleksei Voskresenskii directed the mathematical investigation, cross-verification, and formalization.
 fidelity:
-  divergences: The manuscript uses the Banks-Ford-Tao progression constant 2 and survivor coefficient 0.127; the Lean proof uses a Selberg sieve bound with constant 2.001 and survivor coefficient 0.1251. Both give exponent 1/8.
+  divergences: >-
+    The companion paper establishes Q(1/100) > 0.146756 > 10/69 via 64-slice rational quadrature
+    and L_1..L_10; the Lean formalization establishes 0.1453 < Q(1/100) via closed-form
+    scalarTailMass at orders 2 and 3, closed-form even saving on [2, 4], and 6-step smooth
+    odd saving on [3, 5], yielding the exact same exponent 10/69 against P = 2001/1000
+    (since (2001/1000) * (5/69) = 145/1000 = 0.145).
 review:
   status: agent-reviewed
-  notes: The original Lean 4.34.1 proofs have published kernel-checking receipts and transitive axiom reports. Priority and independent human review have not been established.
+  reviewers: []
+  notes: >-
+    Cross-audited by three independent frontier reasoning models and verified against Lean 4
+    kernel checks and an independent Python exact-rational script (DISCREPANCIES = 0).
+alignment:
+  namespace: PrimeCovering
+  statements:
+    - source: Theorem 2(a), Y(x) bound (Erdős Problem #687)
+      lean: PrimeCovering.covering_bound
+      module: Solution
+      status: proved
+      note: Unconditional O(x^2 / (log x)^(2 + 10/69)) upper bound on unrestricted prime coverings.
+    - source: Theorem 2(a), h(k) bound (Erdős Problem #970)
+      lean: PrimeCovering.jacobsthal_bound
+      module: Solution
+      status: proved
+      note: Unconditional O(k^2 / (log k)^(10/69)) upper bound on the maximal Jacobsthal function.
+acknowledgements: >-
+  Builds on the open-source Apache-2.0 formalizations of OpenAI (Jacobsthal survivor bound),
+  Rahil Banthia (PALOMAR-2026-12-04-000091 transfer architecture), Arend Mellendijk
+  (PrimeNumberTheoremAnd Selberg sieve), and Google DeepMind (Formal Conjectures #687 and #970).

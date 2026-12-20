@@ -1,6 +1,7 @@
 /-
 Copyright 2026 The Formal Conjectures Authors (covering and Jacobsthal definitions).
-Copyright 2026 Rahil Banthia (adaptation). Released under the Apache License, Version 2.0.
+Copyright 2026 Rahil Banthia (1/8 logarithmic-gain adaptation).
+Copyright 2026 Aleksei Voskresenskii (2 + 10/69 sharpening). Released under the Apache License, Version 2.0.
 -/
 module
 
@@ -10,7 +11,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Data.Nat.PrimeFin
 
 /-!
-# Fixed logarithmic upper bounds for prime coverings and Jacobsthal's function
+# Improved logarithmic upper bounds (2 + 10/69) for prime coverings and Jacobsthal's function
 
 The two functions below use the interval conventions of Erdős problems 687 and 970.
 -/
@@ -34,14 +35,14 @@ def IsJacobsthalBound (k m : ℕ) : Prop :=
 /-- The least interval length with this uniform coprimality property. -/
 noncomputable def h (k : ℕ) : ℕ := sInf {m : ℕ | IsJacobsthalBound k m}
 
-/-- The maximal covering length has a fixed logarithmic saving beyond the square of the logarithm. -/
+/-- The maximal covering length has a `2 + 10/69` logarithmic saving. -/
 theorem covering_bound :
     (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
-      (fun x : ℕ ↦ (x : ℝ)^2 / (Real.log x)^(2 + (1/8 : ℝ))) := by sorry
+      (fun x : ℕ ↦ (x : ℝ)^2 / (Real.log x)^(2 + (10/69 : ℝ))) := by sorry
 
-/-- The maximal Jacobsthal function admits the same fixed logarithmic saving. -/
+/-- The maximal Jacobsthal function admits the same `10/69` logarithmic saving. -/
 theorem jacobsthal_bound :
     (fun k : ℕ ↦ (h k : ℝ)) =O[atTop]
-      (fun k : ℕ ↦ (k : ℝ)^2 / (Real.log k)^(1/8 : ℝ)) := by sorry
+      (fun k : ℕ ↦ (k : ℝ)^2 / (Real.log k)^(10/69 : ℝ)) := by sorry
 
 end PrimeCovering

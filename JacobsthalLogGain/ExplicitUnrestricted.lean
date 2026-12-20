@@ -3,6 +3,7 @@ module
 
 public import JacobsthalLogGain.HighRetentionCore
 public import JacobsthalLogGain.HighRetentionEighth
+public import JacobsthalLogGain.HighRetentionTenSixtyNinths
 public import JacobsthalLogGain.SharpProgression
 public import JacobsthalLogGain.SharpProgressionTight
 public import JacobsthalLogGain.FixedTransfer
@@ -29,5 +30,14 @@ theorem one_eighth :
   exact FixedTransfer.fixed_power (κ := 1/16) (ε := 1/100000) (c := 1251/10000)
     (P := 2001/1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) Source.eighth_core_pointwise ProgressionBridge.sharp_progression_2001
+
+/-- The unrestricted covering bound for Erdős problem 687 with exponent `2 + 10/69`. -/
+theorem ten_sixty_ninths :
+    (fun x : ℕ => (Y x : ℝ)) =O[atTop]
+      (fun x : ℕ => (x : ℝ)^2 / (Real.log (x : ℝ))^(2 + (10/69 : ℝ))) := by
+  rw [show (10/69 : ℝ) = 2 * (5/69 : ℝ) by norm_num]
+  exact FixedTransfer.fixed_power (κ := 5/69) (ε := 1/20000) (c := 1452/10000)
+    (P := 2001/1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) Source.ten_sixty_ninths_core_pointwise ProgressionBridge.sharp_progression_2001
 
 end LogGain.Verified
