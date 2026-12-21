@@ -1,5 +1,12 @@
 # Improved logarithmic gain ($2 + 10/69$) for unrestricted prime coverings and Jacobsthal's function
 
+[![Palomar PALOMAR-2026-12-21-000035](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000035.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000035&version=1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460632.svg)](https://doi.org/10.5281/zenodo.25460632)
+[![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
+Registered in the [Palomar Registry](https://palomar-registry.org/) as **[`PALOMAR-2026-12-21-000035` (`v1`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000035&version=1)** (`trust: high`, pinned verified commit [`de8c92c9fa41f922f257d6b8001cf3f09df9b1d4`](https://github.com/PalomarArchive/patators-commits--erdos-687-log-gain-10-69--144011a12d8b/tree/de8c92c9fa41f922f257d6b8001cf3f09df9b1d4)).
+
 Choose one residue class modulo each prime up to $x$. If $Y(x)$ denotes the greatest length of an interval $[1, y]$ covered by their union (**Erdős Problem #687**), we prove unconditionally in Lean 4 (`0 sorry`):
 
 $$Y(x) \;\ll\; \frac{x^2}{(\log x)^{2 + 10/69}}.$$
